@@ -35,6 +35,7 @@ import (
 	v1alpha11 "k8s.io/client-go/kubernetes/typed/authentication/v1alpha1"
 	v1beta11 "k8s.io/client-go/kubernetes/typed/authentication/v1beta1"
 	v16 "k8s.io/client-go/kubernetes/typed/authorization/v1"
+	v1alpha18 "k8s.io/client-go/kubernetes/typed/authorization/v1alpha1"
 	v1beta12 "k8s.io/client-go/kubernetes/typed/authorization/v1beta1"
 	v17 "k8s.io/client-go/kubernetes/typed/autoscaling/v1"
 	v2 "k8s.io/client-go/kubernetes/typed/autoscaling/v2"
@@ -260,6 +261,20 @@ func (m *MockKubevirtClient) AuthorizationV1() v16.AuthorizationV1Interface {
 func (mr *MockKubevirtClientMockRecorder) AuthorizationV1() *gomock.Call {
 	mr.mock.ctrl.T.Helper()
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "AuthorizationV1", reflect.TypeOf((*MockKubevirtClient)(nil).AuthorizationV1))
+}
+
+// AuthorizationV1alpha1 mocks base method.
+func (m *MockKubevirtClient) AuthorizationV1alpha1() v1alpha18.AuthorizationV1alpha1Interface {
+	m.ctrl.T.Helper()
+	ret := m.ctrl.Call(m, "AuthorizationV1alpha1")
+	ret0, _ := ret[0].(v1alpha18.AuthorizationV1alpha1Interface)
+	return ret0
+}
+
+// AuthorizationV1alpha1 indicates an expected call of AuthorizationV1alpha1.
+func (mr *MockKubevirtClientMockRecorder) AuthorizationV1alpha1() *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "AuthorizationV1alpha1", reflect.TypeOf((*MockKubevirtClient)(nil).AuthorizationV1alpha1))
 }
 
 // AuthorizationV1beta1 mocks base method.
